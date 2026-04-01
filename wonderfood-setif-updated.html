@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wonder Food's Sétif — Crêperie Artisanale</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:    #0D0C0A;
+  --dark:  #141210;
+  --card:  #1A1713;
+  --border:#2A2520;
+  --gold:  #F5C842;
+  --gold2: #E8A020;
+  --amber: #D4880A;
+  --white: #FAF6EE;
+  --muted: rgba(250,246,238,0.45);
+  --r: 20px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Tajawal',sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100svh;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:2rem;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1920&q=80');
+  background-size:cover;
+  background-position:center 30%;
+  transform:scale(1.06);
+  animation:zoomOut 14s ease forwards;
+}
+@keyframes zoomOut{from{transform:scale(1.06);}to{transform:scale(1.0);}}
+.hero-scrim{
+  position:absolute;inset:0;
+  background:linear-gradient(175deg,
+    rgba(13,12,10,0.88) 0%,
+    rgba(13,12,10,0.60) 50%,
+    rgba(13,12,10,0.90) 100%);
+}
+.hero>*{position:relative;z-index:2;}
+
+.logo-wrap{
+  margin-bottom:1.8rem;
+  opacity:0;animation:up .8s .1s ease forwards;
+}
+.logo-w{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(4rem,14vw,9rem);
+  font-weight:700;
+  color:var(--gold);
+  line-height:0.85;
+  text-shadow:0 0 60px rgba(245,200,66,0.25);
+}
+.logo-tag{
+  display:inline-block;
+  background:#E8000D;
+  color:#fff;
+  font-size:11px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  padding:4px 14px;border-radius:4px;
+  margin-top:6px;
+}
+.hero-city{
+  font-size:12px;letter-spacing:5px;font-weight:500;
+  color:var(--gold);text-transform:uppercase;
+  margin-bottom:1rem;
+  opacity:0;animation:up .7s .3s ease forwards;
+}
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,5.5vw,4rem);
+  font-weight:600;color:var(--white);
+  line-height:1.2;
+  opacity:0;animation:up .8s .45s ease forwards;
+}
+.hero-h1 em{color:var(--gold);font-style:italic;}
+.hero-sub{
+  font-size:clamp(13px,2vw,16px);
+  font-weight:300;color:var(--muted);
+  margin-top:1rem;max-width:460px;line-height:1.85;
+  opacity:0;animation:up .8s .6s ease forwards;
+}
+.hero-rating{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:1.4rem;
+  opacity:0;animation:up .7s .75s ease forwards;
+}
+.stars{color:var(--gold);font-size:1rem;letter-spacing:2px;}
+.score{color:#fff;font-weight:700;font-size:1rem;}
+.rcount{color:rgba(255,255,255,0.35);font-size:12px;}
+.hero-line{
+  width:1px;height:38px;
+  background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+  margin:1.6rem auto;
+  opacity:0;animation:up .6s .9s ease forwards;
+}
+.hero-btns{
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:up .8s 1s ease forwards;
+}
+.btn-gold{
+  background:var(--gold);color:var(--bg);
+  font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;
+  padding:14px 30px;border-radius:50px;
+  text-decoration:none;transition:all .25s;
+  display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 4px 28px rgba(245,200,66,0.3);
+}
+.btn-gold:hover{background:#FFD84D;transform:translateY(-2px);box-shadow:0 8px 36px rgba(245,200,66,0.4);}
+.btn-outline{
+  background:transparent;color:var(--white);
+  font-family:'Tajawal',sans-serif;font-size:14px;font-weight:500;
+  padding:13px 26px;border-radius:50px;
+  border:1px solid rgba(245,200,66,0.3);
+  text-decoration:none;transition:all .25s;
+}
+.btn-outline:hover{background:rgba(245,200,66,0.08);border-color:var(--gold);}
+.scroll-cue{
+  position:absolute;bottom:1.8rem;left:50%;
+  transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  color:rgba(255,255,255,0.22);font-size:10px;letter-spacing:3px;
+  opacity:0;
+  animation:up .6s 1.5s ease forwards, bounce 2.2s 2s ease infinite;
+}
+.scroll-cue::after{
+  content:'';width:1px;height:30px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+}
+@keyframes up{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes bounce{
+  0%,100%{transform:translateX(-50%) translateY(0);}
+  50%{transform:translateX(-50%) translateY(7px);}
+}
+
+/* ── TICKER ── */
+.ticker{
+  background:var(--gold);
+  padding:.7rem 0;overflow:hidden;white-space:nowrap;
+}
+.ticker-track{
+  display:inline-flex;gap:0;
+  animation:tick 20s linear infinite;
+}
+.t-item{
+  font-size:12px;font-weight:700;letter-spacing:2px;
+  color:var(--bg);text-transform:uppercase;
+  padding:0 2rem;
+}
+.t-item::after{content:'✦';margin-right:2rem;color:rgba(13,12,10,0.35);}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── NAV ── */
+.navbar{
+  background:var(--dark);
+  padding:1.2rem 2rem;
+  display:flex;gap:.75rem;overflow-x:auto;scrollbar-width:none;
+  justify-content:center;flex-wrap:wrap;
+  position:sticky;top:0;z-index:100;
+  border-bottom:1px solid var(--border);
+}
+.navbar::-webkit-scrollbar{display:none;}
+.nb{
+  font-family:'Tajawal',sans-serif;
+  font-size:13px;font-weight:500;
+  color:rgba(255,255,255,0.38);
+  background:none;border:1px solid var(--border);
+  padding:7px 20px;border-radius:50px;
+  cursor:pointer;transition:all .22s;white-space:nowrap;
+}
+.nb:hover,.nb.on{color:var(--bg);background:var(--gold);border-color:var(--gold);}
+
+/* ── SECTION ── */
+.sec{padding:6rem 2rem;max-width:1120px;margin:0 auto;}
+.lbl{font-size:10px;letter-spacing:5px;font-weight:600;color:var(--amber);text-transform:uppercase;margin-bottom:.5rem;}
+.h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,5vw,3.2rem);
+  font-weight:700;color:var(--white);line-height:1.1;
+}
+.h2 em{color:var(--gold);font-style:italic;}
+.sub{font-size:14px;color:var(--muted);font-weight:300;line-height:1.9;margin-top:.6rem;}
+
+/* ── WHY ── */
+.why-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1rem;margin-top:2.8rem;
+}
+.why-c{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.8rem 1.4rem;text-align:center;
+  transition:transform .3s,border-color .3s;
+}
+.why-c:hover{transform:translateY(-5px);border-color:rgba(245,200,66,.25);}
+.wi{font-size:2.2rem;display:block;margin-bottom:.8rem;}
+.wt{font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.4rem;}
+.wd{font-size:12px;color:var(--muted);font-weight:300;line-height:1.7;}
+
+/* ── PRODUCTS ── */
+.prod-hdr{padding-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.05);
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem;
+}
+.urgency{
+  background:#C0392B;color:#fff;
+  font-size:12px;font-weight:700;
+  padding:6px 16px;border-radius:50px;letter-spacing:.5px;
+  animation:pulseRed 2.2s ease infinite;
+}
+@keyframes pulseRed{0%,100%{opacity:1;}50%{opacity:.7;}}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:1.5rem;
+}
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:calc(var(--r)+2px);overflow:hidden;
+  position:relative;transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.card:hover{transform:translateY(-6px);border-color:rgba(245,200,66,.35);box-shadow:0 20px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(245,200,66,.1);}
+.card.wide{grid-column:span 2;}
+@media(max-width:680px){.card.wide{grid-column:span 1;}}
+.card.gone{display:none;}
+.img-wrap{overflow:hidden;}
+.c-img{
+  width:100%;display:block;
+  aspect-ratio:4/3;object-fit:cover;
+  transition:transform .45s;
+}
+.card.wide .c-img{aspect-ratio:16/7;object-position:center 40%;}
+.card:hover .c-img{transform:scale(1.05);}
+.cbadge{
+  position:absolute;top:12px;left:12px;
+  background:var(--gold);color:var(--bg);
+  font-size:10px;font-weight:700;
+  padding:5px 13px;border-radius:50px;letter-spacing:.8px;
+}
+.cbody{padding:1.6rem 1.8rem 1.8rem;}
+.ccat{font-size:10px;letter-spacing:3px;font-weight:600;color:var(--amber);text-transform:uppercase;margin-bottom:5px;}
+.cname{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:700;
+  color:var(--white);margin-bottom:6px;line-height:1.25;
+}
+.cdesc{font-size:13px;color:var(--muted);line-height:1.75;font-weight:300;margin-bottom:1rem;}
+.cfoot{display:flex;align-items:center;justify-content:space-between;}
+.cprice{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:700;color:var(--gold);
+}
+.cprice small{font-family:'Tajawal',sans-serif;font-size:11px;color:var(--muted);font-weight:300;}
+.obtn {
+  background:var(--gold);color:var(--bg);
+  font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;
+  border:none;padding:9px 20px;border-radius:50px;
+  cursor:pointer;transition:all .22s;
+  display:inline-flex;align-items:center;gap:6px;
+  text-decoration:none;}
+.obtn:hover{background:#FFD84D;transform:scale(1.04);}
+
+/* ── GALLERY ── */
+.gal-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;margin-top:2rem;
+  border-radius:18px;overflow:hidden;
+}
+@media(max-width:560px){.gal-grid{grid-template-columns:repeat(2,1fr);}}
+.gi{
+  width:100%;display:block;
+  aspect-ratio:1/1;object-fit:cover;
+  transition:transform .4s;cursor:zoom-in;
+}
+.gi:hover{transform:scale(1.08);}
+.gi.wide{grid-column:span 2;aspect-ratio:2/1;}
+.gi.tall{aspect-ratio:1/1.4;}
+
+/* ── TRUST ── */
+.trust-wrap{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:24px;padding:3rem 2.5rem;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2.5rem;align-items:center;margin:3rem 0;
+  position:relative;overflow:hidden;
+}
+@media(max-width:640px){.trust-wrap{grid-template-columns:1fr;}}
+.t-score{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.8rem;font-weight:700;color:var(--gold);line-height:1;
+}
+.t-stars{
+  font-size:1.2rem;color:var(--gold);margin:6px 0 8px;letter-spacing:2px;
+}
+.t-lbl{
+  font-size:12px;color:var(--muted);margin-bottom:1.2rem;
+}
+.badges{
+  display:flex;flex-direction:column;gap:8px;
+}
+.badge{
+  display:inline-block;
+  background:rgba(245,200,66,0.08);border:1px solid rgba(245,200,66,0.2);
+  color:var(--gold);font-size:12px;font-weight:500;
+  padding:8px 14px;border-radius:50px;width:fit-content;
+}
+.revs{
+  display:flex;flex-direction:column;gap:1.4rem;
+}
+.rev{
+  background:rgba(0,0,0,0.3);border-left:3px solid var(--gold);
+  padding:1.2rem;border-radius:8px;
+}
+.rev-s{
+  color:var(--gold);font-size:0.9rem;letter-spacing:1px;margin-bottom:6px;
+}
+.rev-t{
+  font-size:13px;color:var(--white);line-height:1.8;font-weight:300;margin-bottom:8px;
+}
+.rev-a{
+  font-size:11px;color:var(--muted);font-weight:500;
+}
+
+/* ── CTA ── */
+.cta-box{
+  background:linear-gradient(135deg,var(--card) 0%,rgba(26,23,19,0.8) 100%);
+  border:1px solid var(--border);
+  border-radius:24px;padding:3.5rem 2.5rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-box::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 20% 50%,rgba(245,200,66,0.05) 0%,transparent 50%);
+  pointer-events:none;
+}
+.cta-box>*{position:relative;z-index:2;}
+.cta-btns{
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  margin:2rem 0;
+}
+.btn-dark{
+  background:var(--gold);color:var(--bg);
+  font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;
+  padding:14px 30px;border-radius:50px;
+  text-decoration:none;transition:all .25s;
+  display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 4px 28px rgba(245,200,66,0.3);
+}
+.btn-dark:hover{background:#FFD84D;transform:translateY(-2px);box-shadow:0 8px 36px rgba(245,200,66,0.4);}
+.urgency-inline{
+  color:var(--gold);font-size:12px;font-weight:600;letter-spacing:1px;
+  margin-top:1rem;
+}
+
+/* ── CONTACT ── */
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:2rem;
+}
+@media(max-width:640px){.contact-grid{grid-template-columns:1fr;}}
+.ccard{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:2rem;
+}
+.ci{
+  display:flex;gap:1.2rem;margin-bottom:1.8rem;
+}
+.cion{
+  font-size:1.8rem;flex-shrink:0;
+}
+.ci-lbl{
+  font-size:11px;letter-spacing:2px;font-weight:600;
+  color:var(--amber);text-transform:uppercase;margin-bottom:4px;
+}
+.ci-val{
+  font-size:14px;color:var(--white);font-weight:500;line-height:1.6;
+}
+.ci-val a{
+  color:var(--gold);text-decoration:none;transition:color .22s;
+}
+.ci-val a:hover{color:#FFD84D;}
+.social-btns{
+  display:flex;flex-direction:column;gap:1rem;
+}
+.soc-btn{
+  display:flex;align-items:center;gap:1rem;
+  background:rgba(245,200,66,0.08);border:1px solid rgba(245,200,66,0.2);
+  padding:1.2rem;border-radius:12px;
+  text-decoration:none;transition:all .22s;
+}
+.soc-btn:hover{background:rgba(245,200,66,0.15);border-color:var(--gold);transform:translateX(-4px);}
+.si{
+  font-size:1.6rem;flex-shrink:0;
+}
+.sn{
+  font-size:13px;font-weight:600;color:var(--white);margin-bottom:2px;
+}
+.sd{
+  font-size:11px;color:var(--muted);font-weight:300;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--dark);border-top:1px solid var(--border);
+  padding:3rem 2rem;text-align:center;
+}
+.fn{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:700;color:var(--gold);
+  margin-bottom:0.5rem;
+}
+.ft{
+  font-size:11px;letter-spacing:3px;font-weight:600;
+  color:var(--amber);text-transform:uppercase;margin-bottom:1.5rem;
+}
+.fd{
+  width:40px;height:1px;background:var(--border);margin:1.5rem auto;
+}
+.flinks{
+  display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;
+  margin-bottom:1.5rem;
+}
+.flinks a{
+  font-size:12px;color:var(--white);text-decoration:none;
+  transition:color .22s;
+}
+.flinks a:hover{color:var(--gold);}
+.finfo{
+  font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:1rem;
+}
+.finfo a{
+  color:var(--gold);text-decoration:none;transition:color .22s;
+}
+.finfo a:hover{color:#FFD84D;}
+.fcopy{
+  font-size:10px;color:rgba(255,255,255,0.15);letter-spacing:1px;
+  margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);
+}
+
+/* ── REVEAL ── */
+.rv{opacity:0;animation:revealUp .8s ease forwards;}
+@keyframes revealUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.rv.vis{animation:none;opacity:1;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .sec{padding:4rem 1.5rem;}
+  .hero{padding:1.5rem;}
+  .contact-grid{grid-template-columns:1fr;}
+  .trust-wrap{grid-template-columns:1fr;}
+  .cta-btns{flex-direction:column;}
+  .btn-dark,.btn-gold{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-scrim"></div>
+  <div class="logo-wrap">
+    <div class="logo-w">Wonder<br>Food's</div>
+    <span class="logo-tag">Crêperie Artisanale</span>
+  </div>
+  <p class="hero-city">سطيف — الجزائر</p>
+  <h1 class="hero-h1">كريب وغوفر <em>فاخر</em></h1>
+  <p class="hero-sub">تجربة طعم لا تُنسى مع أفضل المكونات الطازجة والوصفات التقليدية</p>
+  <div class="hero-rating">
+    <span class="stars">★★★★☆</span>
+    <span class="score">4.1</span>
+    <span class="rcount">(39 مراجعة)</span>
+  </div>
+  <div class="hero-line"></div>
+  <div class="hero-btns">
+    <a href="#products" class="btn-gold">🔥 اكتشف القائمة</a>
+    <a href="https://wa.me/213553248626" target="_blank" rel="noopener" class="btn-outline">💬 تواصل معنا</a>
+  </div>
+  <div class="scroll-cue">اسحب للأسفل</div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="t-item">كريب وغوفر فاخر</span>
+    <span class="t-item">ميلك شيك فاخر</span>
+    <span class="t-item">توصيل سريع</span>
+    <span class="t-item">Drive disponible</span>
+    <span class="t-item">مفتوح حتى 2:00 صباحاً</span>
+    <span class="t-item">Crêperie Artisanale</span>
+    <span class="t-item">كريب وغوفر فاخر</span>
+    <span class="t-item">ميلك شيك فاخر</span>
+    <span class="t-item">توصيل سريع</span>
+    <span class="t-item">Drive disponible</span>
+    <span class="t-item">مفتوح حتى 2:00 صباحاً</span>
+    <span class="t-item">Crêperie Artisanale</span>
+  </div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav class="navbar" id="menu">
+  <button class="nb on" onclick="filt('all',this)">✦ الكل</button>
+  <button class="nb" onclick="filt('crepe',this)">🥞 كريب</button>
+  <button class="nb" onclick="filt('gaufre',this)">🧇 غوفر</button>
+  <button class="nb" onclick="filt('milkshake',this)">🥤 ميلك شيك</button>
+  <button class="nb" onclick="filt('boisson',this)">☕ مشروبات</button>
+</nav>
+
+<!-- ══ WHY ══ -->
+<div class="sec rv">
+  <p class="lbl">لماذا تختارنا؟</p>
+  <h2 class="h2">الجودة <em>ليست خياراً</em></h2>
+  <p class="sub">كل تفصيلة في Wonder Food's مُصمَّمة لتقديم تجربة لا تُنسى</p>
+  <div class="why-grid">
+    <div class="why-c"><span class="wi">🌿</span><div class="wt">مكونات طازجة</div><div class="wd">نستخدم فقط مكونات طازجة يومية لضمان أعلى جودة</div></div>
+    <div class="why-c"><span class="wi">⚡</span><div class="wt">توصيل سريع</div><div class="wd">طلبك يصلك ساخناً — توصيل سريع داخل سطيف</div></div>
+    <div class="why-c"><span class="wi">🌙</span><div class="wt">مفتوح حتى 2:00 ص</div><div class="wd">نحن هنا لك حتى آخر الليل — لأن الشهية لا تعرف الوقت</div></div>
+    <div class="why-c"><span class="wi">🚗</span><div class="wt">Drive disponible</div><div class="wd">خدمة Drive — اطلب من سيارتك بدون نزول</div></div>
+  </div>
+</div>
+
+<!-- ══ PRODUCTS ══ -->
+<div class="sec" style="padding-top:0" id="products">
+  <div class="prod-hdr rv">
+    <div>
+      <p class="lbl">قائمتنا</p>
+      <h2 class="h2">أشهى ما في <em>Wonder Food's</em></h2>
+    </div>
+    <div class="urgency">🔥 اطلب الآن قبل نفاذ الكمية</div>
+  </div>
+
+  <div class="grid" id="pg">
+
+    <!-- CREPE FEATURED -->
+    <div class="card wide" data-cat="crepe">
+      <div class="img-wrap">
+        <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/mOaiKJAryLslMEbf.jpg" class="c-img" alt="كريب الشوكولا والجوز المحمص" style="aspect-ratio:16/7;object-position:center 40%;">
+      </div>
+      <div class="cbadge">⭐ الأكثر طلباً</div>
+      <div class="cbody">
+        <p class="ccat">كريب</p>
+        <h3 class="cname">كريب الشوكولا والجوز المحمص</h3>
+        <p class="cdesc">كريب مقرمش بصلصة الشوكولا الداكنة ورذاذ الكريمة البيضاء وجوز الهند المحمص الذهبي — مقدَّم على طبق أردوازي أنيق.</p>
+        <div class="cfoot">
+          <div class="cprice">٢٨٠ <small>دج</small></div>
+          <a href="https://wa.me/213553248626?text=أريد%20طلب%20كريب%20الشوكولا%20والجوز%20المحمص" target="_blank" rel="noopener" class="obtn" data-name="كريب الشوكولا والجوز المحمص">💬 اطلب</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="crepe">
+      <div class="img-wrap">
+        <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/MpOPeFivVTttmheJ.jpg" class="c-img" alt="كريب النوتيلا الكلاسيكي" style="object-position:center 60%;">
+      </div>
+      <div class="cbody">
+        <p class="ccat">كريب</p>
+        <h3 class="cname">كريب النوتيلا الكلاسيكي</h3>
+        <p class="cdesc">كريب طري بالنوتيلا الكريمية والموز الطازج — وصفتنا الكلاسيكية التي يعود إليها الجميع.</p>
+        <div class="cfoot">
+          <div class="cprice">٢٦٠ <small>دج</small></div>
+          <a href="https://wa.me/213553248626?text=أريد%20طلب%20كريب%20النوتيلا%20الكلاسيكي" target="_blank" rel="noopener" class="obtn" data-name="كريب النوتيلا الكلاسيكي">💬 اطلب</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="crepe">
+      <div class="img-wrap">
+        <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/cgJyJHsHPFTFIarF.jpg" class="c-img" alt="كريب الكراميل والقشدة" style="object-position:center 20%;">
+      </div>
+      <div class="cbody">
+        <p class="ccat">كريب</p>
+        <h3 class="cname">كريب الكراميل والقشدة</h3>
+        <p class="cdesc">كريب دافئ بصلصة الكراميل الذهبي والقشدة الطازجة وبودرة السكر — من أحلى الليالي.</p>
+        <div class="cfoot">
+          <div class="cprice">٢٩٠ <small>دج</small></div>
+          <a href="https://wa.me/213553248626?text=أريد%20طلب%20كريب%20الكراميل%20والقشدة" target="_blank" rel="noopener" class="obtn" data-name="كريب الكراميل والقشدة">💬 اطلب</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAUFRE FEATURED -->
+    <div class="card wide" data-cat="gaufre">
+      <div class="img-wrap">
+        <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/hYkJvpHDUzJVRzWE.jpg" class="c-img" alt="غوفر بلجيكي بالنوتيلا والجوز" style="aspect-ratio:16/7;object-position:center 35%;">
+      </div>
+      <div class="cbadge">🧇 الأفضل مبيعاً</div>
+      <div class="cbody">
+        <p class="ccat">غوفر</p>
+        <h3 class="cname">غوفر بلجيكي بالنوتيلا والجوز</h3>
+        <p class="cdesc">غوفر ذهبي هش بصلصة النوتيلا السخية وجوز الهند المحمص ورذاذ الكريمة البيضاء — مقدَّم على طبق أردوازي أنيق مع قشدة مخفوقة.</p>
+        <div class="cfoot">
+          <div class="cprice">٣٤٠ <small>دج</small></div>
+          <a href="https://wa.me/213553248626?text=أريد%20طلب%20غوفر%20بلجيكي%20بالنوتيلا%20والجوز" target="_blank" rel="noopener" class="obtn" data-name="غوفر بلجيكي بالنوتيلا والجوز">💬 اطلب</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="gaufre">
+      <div class="img-wrap">
+        <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/YTImjykIuucYIcVM.jpg" class="c-img" alt="غوفر الشوكولا الداكنة" style="object-position:30% center;">
+      </div>
+      <div class="cbody">
+        <p class="ccat">غوفر</p>
+        <h3 class="cname">غوفر الشوكولا الداكنة</h3>
+        <p class="cdesc">غوفر مقرمش مغطى بالشوكولا الداكنة الذائبة وشرائح اللوز المحمص.</p>
+        <div class="cfoot">
+          <div class="cprice">٣٢٠ <small>دج</small></div>
+          <a href="https://wa.me/213553248626?text=أريد%20طلب%20غوفر%20الشوكولا%20الداكنة" target="_blank" rel="noopener" class="obtn" data-name="غوفر الشوكولا الداكنة">💬 اطلب</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="gaufre">
+      <div class="img-wrap">
+        <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/FoLYrHAlDSDZlVol.jpg" class="c-img" alt="غوفر كيندر بوينو" style="object-position:70% center;">
+      </div>
+      <div class="cbody">
+        <p class="ccat">غوفر</p>
+        <h3 class="cname">غوفر Kinder Bueno</h3>
+        <p class="cdesc">غوفر دافئ بقطع كيندر بوينو الأصلية ورذاذ من شوكولا الحليب.</p>
+        <div class="cfoot">
+          <div class="cprice">٥٠٠ <small>دج</small></div>
+          <a href="https://wa.me/213553248626?text=أريد%20طلب%20غوفر%20Kinder%20Bueno" target="_blank" rel="noopener" class="obtn" data-name="غوفر Kinder Bueno">💬 اطلب</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MILKSHAKES -->
+    <div class="card" data-cat="milkshake">
+      <div class="img-wrap">
+        <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/MpRQXDsdJkxBNpVE.jpg" class="c-img" alt="ميلك شيك Lotus">
+      </div>
+      <div class="cbody">
+        <p class="ccat">ميلك شيك</p>
+        <h3 class="cname">Lotus Biscoff</h3>
+        <p class="cdesc">ميلك شيك فاخر بنكهة لوتس الكريمية مع قشدة مخفوقة وبسكويت محطم.</p>
+        <div class="cfoot">
+          <div class="cprice">٧٠٠ <small>دج</small></div>
+          <a href="https://wa.me/213553248626?text=أريد%20طلب%20ميلك%20شيك%20Lotus%20Biscoff" target="_blank" rel="noopener" class="obtn" data-name="Lotus Biscoff">💬 اطلب</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="milkshake">
+      <div class="img-wrap">
+        <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/luSWWOhhatKlJIxK.jpg" class="c-img" alt="ميلك شيك Oreo">
+      </div>
+      <div class="cbody">
+        <p class="ccat">ميلك شيك</p>
+        <h3 class="cname">Oreo</h3>
+        <p class="cdesc">ميلك شيك الأوريو الأبيض المقرمش مع الكريمة الناعمة الكثيفة.</p>
+        <div class="cfoot">
+          <div class="cprice">٧٠٠ <small>دج</small></div>
+          <a href="https://wa.me/213553248626?text=أريد%20طلب%20ميلك%20شيك%20Oreo" target="_blank" rel="noopener" class="obtn" data-name="Oreo">💬 اطلب</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="milkshake">
+      <div class="img-wrap">
+        <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/gqKDhbvRWOZYnEey.jpg" class="c-img" alt="ميلك شيك Mars">
+      </div>
+      <div class="cbody">
+        <p class="ccat">ميلك شيك</p>
+        <h3 class="cname">Mars</h3>
+        <p class="cdesc">مزيج من الكراميل والشوكولا والنوجا في ميلك شيك مارس الأسطوري.</p>
+        <div class="cfoot">
+          <div class="cprice">٧٠٠ <small>دج</small></div>
+          <a href="https://wa.me/213553248626?text=أريد%20طلب%20ميلك%20شيك%20Mars" target="_blank" rel="noopener" class="obtn" data-name="Mars">💬 اطلب</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOISSONS -->
+    <div class="card" data-cat="boisson">
+      <div class="img-wrap">
+        <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/oMpoBVuFeAPEFuGb.jpg" class="c-img" alt="هوت شوكولا بلجيكي" style="object-position:40% center;">
+      </div>
+      <div class="cbody">
+        <p class="ccat">مشروبات</p>
+        <h3 class="cname">هوت شوكولا بلجيكي</h3>
+        <p class="cdesc">شوكولا ساخن كريمي بالشوكولا البلجيكية الأصيلة مع طبقة المارشميلو الذائبة.</p>
+        <div class="cfoot">
+          <div class="cprice">٢٢٠ <small>دج</small></div>
+          <a href="https://wa.me/213553248626?text=أريد%20طلب%20هوت%20شوكولا%20بلجيكي" target="_blank" rel="noopener" class="obtn" data-name="هوت شوكولا بلجيكي">💬 اطلب</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ GALLERY ══ -->
+<div style="background:var(--dark);padding:4rem 2rem;" class="rv">
+  <div style="max-width:1120px;margin:0 auto;">
+    <p class="lbl" style="color:var(--gold)">معرض الصور</p>
+    <h2 class="h2">من مطبخنا <em>إلى طاولتك</em></h2>
+    <p class="sub">كل طبق حكاية شهية — يومياً بشغف وإتقان</p>
+    <div class="gal-grid">
+      <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/MpOPeFivVTttmheJ.jpg" class="gi wide" alt="كريب">
+      <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/MpRQXDsdJkxBNpVE.jpg" class="gi tall" alt="ميلك شيك">
+      <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/hYkJvpHDUzJVRzWE.jpg" class="gi" alt="غوفر">
+      <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/FoLYrHAlDSDZlVol.jpg" class="gi wide" alt="غوفر">
+      <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/cgJyJHsHPFTFIarF.jpg" class="gi" alt="كريب">
+      <img loading="lazy" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663480001836/oMpoBVuFeAPEFuGb.jpg" class="gi" alt="مشروب">
+    </div>
+  </div>
+</div>
+
+<!-- ══ TRUST ══ -->
+<div class="sec rv" style="padding-top:3rem;">
+  <div class="trust-wrap">
+    <div>
+      <div class="t-score">4.1</div>
+      <div class="t-stars">★★★★☆</div>
+      <div class="t-lbl">تقييم جوجل · 39 مراجعة موثَّقة</div>
+      <div class="badges">
+        <span class="badge">✓ توصيل سريع</span>
+        <span class="badge">✓ Drive disponible</span>
+        <span class="badge">✓ Repas sur place</span>
+        <span class="badge">✓ مفتوح حتى 2:00 ص</span>
+      </div>
+    </div>
+    <div class="revs">
+      <div class="rev">
+        <div class="rev-s">★★★★★</div>
+        <p class="rev-t">"Très très copieux, endroit magnifique, service idéal un peu long mais très sympathique. Bravo à vous!"</p>
+        <div class="rev-a">— Lolo LB · دليل محلي</div>
+      </div>
+      <div class="rev">
+        <div class="rev-s">★★★★★</div>
+        <p class="rev-t">"واللهي كلاش زين حتى التوصيل يجي بزاف بسرعة ❤️ برافو وواصل!"</p>
+        <div class="rev-a">— Lina Zemri</div>
+      </div>
+      <div class="rev">
+        <div class="rev-s">★★★★★</div>
+        <p class="rev-t">"Très bonnes crêpes croustillantes. Très bel établissement et belle décoration."</p>
+        <div class="rev-a">— HADIBI Seddik · دليل محلي</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CTA ══ -->
+<div class="sec rv" style="padding-top:0;">
+  <div class="cta-box">
+    <p class="lbl" style="color:rgba(13,12,10,.5);">اطلب الآن</p>
+    <h2 class="h2">جاهز لتجربة <em>لا تُنسى؟</em></h2>
+    <p class="sub">سواء كريب دافئ في ليلة باردة أو غوفر ذهبي مع أصدقائك — Wonder Food's دائماً هنا لك</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/213553248626" target="_blank" rel="noopener" class="btn-dark">💬 اطلب عبر واتساب</a>
+      <a href="tel:+213553248626" class="btn-dark">📞 اتصل بنا</a>
+    </div>
+    <div class="urgency-inline">🔥 اطلب الآن — مفتوحون حتى 02:00 صباحاً</div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<div class="sec rv" style="padding-top:0;">
+  <p class="lbl">تواصل معنا</p>
+  <h2 class="h2">نحن <em>بالقرب منك</em></h2>
+  <div class="contact-grid">
+    <div class="ccard">
+      <div class="ci">
+        <div class="cion">📍</div>
+        <div>
+          <div class="ci-lbl">العنوان</div>
+          <div class="ci-val">Jardin, 08 Rue Halfaya Abdelkader<br>Cité Chiminot, Sétif 19000</div>
+        </div>
+      </div>
+      <div class="ci">
+        <div class="cion">📞</div>
+        <div>
+          <div class="ci-lbl">الهاتف</div>
+          <div class="ci-val"><a href="tel:+213553248626">0553 24 86 26</a></div>
+        </div>
+      </div>
+      <div class="ci">
+        <div class="cion">🕐</div>
+        <div>
+          <div class="ci-lbl">أوقات العمل</div>
+          <div class="ci-val">يومياً — مفتوح حتى 02:00 صباحاً</div>
+        </div>
+      </div>
+      <div class="ci">
+        <div class="cion">📍</div>
+        <div>
+          <div class="ci-lbl">Google Maps</div>
+          <div class="ci-val"><a href="https://maps.app.goo.gl/oeoEMPfFrSbzwnC18" target="_blank" rel="noopener">📍 افتح الموقع في خرائط جوجل</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="ccard">
+      <p class="lbl" style="margin-bottom:1rem;">تابعونا على</p>
+      <div class="social-btns">
+        <a href="https://www.instagram.com/wonderfoodsetif/" target="_blank" rel="noopener" class="soc-btn">
+          <span class="si">📸</span>
+          <div>
+            <div class="sn">@wonderfoodssetif</div>
+            <div class="sd">إنستغرام — اطلب مباشرة</div>
+          </div>
+        </a>
+
+        <a href="https://wa.me/213553248626" target="_blank" rel="noopener" class="soc-btn">
+          <span class="si">💬</span>
+          <div>
+            <div class="sn">واتساب</div>
+            <div class="sd">اطلب عبر واتساب</div>
+          </div>
+        </a>
+        <a href="tel:+213553248626" class="soc-btn">
+          <span class="si">📞</span>
+          <div>
+            <div class="sn">0553 24 86 26</div>
+            <div class="sd">اتصل بنا الآن</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="fn"><span>WONDER FOOD'S</span></div>
+  <div class="ft">CRÊPERIE ARTISANALE · SÉTIF · ALGÉRIE</div>
+  <div class="fd"></div>
+  <div class="flinks">
+    <a href="https://www.instagram.com/wonderfoodsetif/" target="_blank" rel="noopener">📸 إنستغرام</a>
+    <a href="tel:+213553248626">📞 اتصل</a>
+    <a href="https://maps.app.goo.gl/oeoEMPfFrSbzwnC18" target="_blank" rel="noopener">📍 خريطة</a>
+  </div>
+  <div class="finfo">
+    08 Rue Halfaya Abdelkader, Cité Chiminot, Sétif 19000<br>
+    <a href="tel:+213553248626">+213 553 24 86 26</a> · يومياً حتى 02:00 ص
+  </div>
+  <p class="fcopy">© 2025 WONDER FOOD'S SÉTIF · ALL RIGHTS RESERVED</p>
+</footer>
+
+
+
+<script>
+// Filter
+function filt(cat, btn) {
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('#pg .card').forEach(c => {
+    const match = cat === 'all' || c.dataset.cat === cat;
+    c.classList.toggle('gone', !match);
+    if (c.classList.contains('wide'))
+      c.style.gridColumn = (match && cat !== 'all') ? 'span 1' : '';
+  });
+}
+
+
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
